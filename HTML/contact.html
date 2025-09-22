@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contact me </title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <!-- basic form inside body -->
+<form id="contact-form" class="contact-form container" novalidate>
+  <label>
+    Name
+    <input type="text" name="name" required minlength="2">
+  </label>
+  <label>
+    Email
+    <input type="email" name="email" required>
+  </label>
+  <label>
+    Message
+    <textarea name="message" rows="5" required minlength="10"></textarea>
+  </label>
+  <button type="submit" class="button">Send</button>
+  <p id="form-msg" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+document.getElementById('contact-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const f = e.target;
+  const msg = document.getElementById('form-msg');
+  if(!f.checkValidity()){
+    msg.textContent = 'Please fill the form correctly.';
+    msg.style.color = 'salmon';
+    return;
+  }
+  // For static hosting: you can hook this to Netlify Forms or a server endpoint.
+  msg.textContent = 'Thanks! Your message was received (demo).';
+  msg.style.color = 'lightgreen';
+  f.reset();
+});
+</script>
+
+</body>
+</html>
